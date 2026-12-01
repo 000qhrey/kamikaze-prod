@@ -63,10 +63,13 @@ export default function Nav() {
   return (
     <>
     <header className="wrap fixed inset-x-0 top-0 z-10 flex h-[calc(var(--nav-h)+env(safe-area-inset-top,0px))] items-center justify-between gap-4 bg-gradient-to-b from-void via-void/90 to-void/0 pt-[env(safe-area-inset-top,0px)] [backdrop-filter:blur(3px)]">
-      <Link href="/" aria-label="Kamikaze home" className="relative z-[2] flex min-h-[44px] items-center gap-[10px]">
-        <img src={getAssetPath('/logo-sigil-96.webp')} alt="" width={34} height={34} />
-        <span className="mono">Kamikaze</span>
-      </Link>
+      {/* md+: brand and the right group take equal shares, so the links sit on the true centre of the bar */}
+      <div className="flex md:flex-1">
+        <Link href="/" aria-label="Kamikaze home" className="relative z-[2] flex min-h-[44px] items-center gap-[10px]">
+          <img src={getAssetPath('/logo-sigil-96.webp')} alt="" width={34} height={34} />
+          <span className="mono">Kamikaze</span>
+        </Link>
+      </div>
 
       <nav aria-label="Main" className="mono hidden gap-x-7 md:flex">
         {LINKS.map(([href, label]) => (
@@ -75,22 +78,23 @@ export default function Nav() {
           </Link>
         ))}
       </nav>
-      <Link href="/pass/" data-kick className="cta mono hidden min-h-[48px] md:flex">
-        Get the venue first
-      </Link>
-
-      <SoundToggle />
-
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        aria-controls="menu"
-        onClick={() => setOpen(!open)}
-        className="mono relative z-[2] -mr-2 min-h-[44px] min-w-[44px] px-2 text-right md:hidden"
-      >
-        {open ? 'Close' : 'Menu'}
-      </button>
+      {/* right group, pinned to the end: sound, then the one red button (md+) or Menu (phone). The sound label grows leftwards, so nothing after it moves. */}
+      <div className="flex items-center gap-1 md:flex-1 md:justify-end md:gap-5">
+        <SoundToggle />
+        <Link href="/pass/" data-kick className="cta mono hidden min-h-[48px] shrink-0 whitespace-nowrap md:flex">
+          Get the venue first
+        </Link>
+        <button
+          ref={button}
+          type="button"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
+          className="mono relative z-[2] -mr-2 min-h-[44px] min-w-[44px] px-2 text-right md:hidden"
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
+      </div>
       </header>
       {/* The menu lives OUTSIDE the header: the header's backdrop-filter would otherwise make it the containing block for this fixed sheet and collapse it into the 64px bar. */}
       <div id="menu" className={`${s.menu} ${open ? s.open : ''} md:hidden`}>

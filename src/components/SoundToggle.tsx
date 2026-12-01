@@ -62,7 +62,14 @@ export default function SoundToggle() {
   }
 
   return (
-    <button type="button" aria-pressed={on} onClick={toggle} className="mono relative z-[2] flex min-h-[44px] items-center gap-2 px-1" title={on ? 'Mute the room' : 'Hear the room'}>
+    // md+: the box is always as wide as "Sound on" (8 mono characters + tracking + dot, gap, padding) and its content hugs the end, so toggling moves nothing else in the bar
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={toggle}
+      className="mono relative z-[2] flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 whitespace-nowrap px-1 md:min-w-[calc(8ch+0.64em+23px)] md:justify-end"
+      title={on ? 'Mute the room' : 'Hear the room'}
+    >
       <span className={`sound-dot ${on ? 'on' : ''}`} aria-hidden="true" />
       <span className="hidden sm:inline">{on ? 'Sound on' : 'Sound'}</span>
     </button>
