@@ -12,7 +12,7 @@ export type Event = {
 
 // Newest first. A field left unset is sealed (not announced yet): never fill one in with a guess.
 export const events: Event[] = [
-  { slug: 'rite-002', rite: 2, date: '2026-12-31' },
+  // No next date is announced: every page shows its "No date yet" state. Add Rite 002 back here once the date is real.
   {
     slug: 'override',
     rite: 1,

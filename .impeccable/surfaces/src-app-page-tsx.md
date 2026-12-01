@@ -15,7 +15,7 @@ THESIS: Lights off. The page is the room before the drop: black, one wordmark, o
 
 OWN-WORLD: Void #0a0a0a ground, bone #efefef type, one red (#cc0000 fill, #ff3b30 type). Three voices: the slashed CyberpunkCity display face with a red/cyan split, expanded Archivo 900 for dates and numbers, IBM Plex Mono labels. Clipped-corner red buttons, hairline frames with two hot corner brackets, redacted bars for facts not yet announced, scanline, grain and vignette over everything, a chrome-red 3D sigil behind the content.
 
-STORY: The visitor understands this is a techno collective with a night on Thu 31 Dec 2026, believes it because the first one drew twice its plan, and signs up to hear the venue first.
+STORY: The visitor understands this is a techno collective with a next night coming (date not announced yet), believes it because the first one drew twice its plan, and signs up to hear the venue first.
 
 FIRST VIEWPORT: Fixed bar (sigil, Kamikaze, Menu). The one-line wordmark across the full width over the sigil in its ring, the tagline chip under it. Bottom third: the date in red expanded caps at 38px, `Rite 002 / sealed`, sealed City and Venue bars, one line, then the full-width red button. Date and button are visible at 390x844 without scrolling.
 

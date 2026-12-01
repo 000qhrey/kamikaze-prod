@@ -28,7 +28,7 @@ Named reviewer: Neeraj (role not recorded) signs off the artists page.
 
 Kamikaze is an independent techno collective, established 2026, that runs its own nights. In its own words: "We're not a label or an agency. We're a collective that runs techno experiences we'd show up to ourselves." [repo: `src/data/siteCopy.ts`]
 
-kamikaze.host exists to sell the next event on THU 31 DEC 2026 and to prove the first one happened.
+kamikaze.host exists to sell the next event and to prove the first one happened. The next date is not announced: 31 Dec 2026 was dropped on 2026-12-02 and the site shows "No date yet" until a real one is set.
 
 The redesign is done when:
 
@@ -56,8 +56,8 @@ The redesign is done when:
 - **Tickets.** Sold on an outside platform. The site links out and never takes payment.
 - **Sharing.** Visitors share to Instagram stories. The pass doubles as a story-sized image and a personal link.
 - **Event lifecycle.** One event moves through six states: date only, lineup out, tickets live (adds price from, door time, age rule), venue revealed (adds venue, map link, set times), sold out (waiting list), past (poster, lineup as played, photos, mix). Past versus upcoming is worked out from the event date, never set by hand.
-- **Archive.** Every finished event becomes a permanent entry with poster, lineup as played, photos and the mix. OVERRIDE is entry 001; the 31 December event becomes entry 002.
-- **Launch plan (proposed dates, adjustable).** 2026-11-16 stop the bleeding on the current site; 2026-11-30 new site; 2026-12-10 pass, referrals, share images, lineup, tickets; 2026-12-31 event and venue reveal; 2027-01-05 recap as entry 002.
+- **Archive.** Every finished event becomes a permanent entry with poster, lineup as played, photos and the mix. OVERRIDE is entry 001; the next event becomes entry 002.
+- **Launch plan (proposed dates, adjustable).** 2026-11-16 stop the bleeding on the current site; 2026-11-30 new site; 2026-12-10 pass, referrals, share images, lineup, tickets; event, venue reveal and recap as entry 002: dates **open**.
 
 ## Capabilities and Constraints
 
@@ -67,7 +67,7 @@ The redesign is done when:
 | --- | --- | --- |
 | Number | Rite 002 [design] | Rite 001 [design] |
 | Name | **Open** | OVERRIDE |
-| Date | THU 31 DEC 2026 | SAT 05 SEP 2026 |
+| Date | **Open**, site shows "No date yet" | SAT 05 SEP 2026 |
 | City | **Open**, shown sealed | Trivandrum |
 | Venue | **Open**, shown sealed | Name not recorded in repo or brief |
 | Lineup | Not announced; announcement date **open** | SIREN, IBLIIIZ, ANSHE, JUNVON, plus the open-slot winner (name **open**) |
@@ -104,7 +104,7 @@ The redesign is done when:
 
 ### Open decisions
 
-- Which city hosts 31 December.
+- When the next event is, and which city hosts it.
 - What the event is called.
 - The venue.
 - When the lineup is announced, and who is on it.

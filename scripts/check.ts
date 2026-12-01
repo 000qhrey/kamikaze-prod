@@ -5,7 +5,8 @@ import { events, fmtDate, isPast, riteLabel, startsAt } from '@/data/events'
 import { basePath } from '@/lib/basePath'
 
 const at = (iso: string) => Date.parse(iso)
-const [rite002, override] = events
+const override = events.find((e) => e.slug === 'override')!
+const rite002 = { slug: 'rite-002', rite: 2, date: '2026-12-31' } // fixture for the date logic, not an announced event
 
 assert.equal(fmtDate('2026-12-31'), 'Thu 31 Dec 2026')
 assert.equal(fmtDate('2026-09-05'), 'Sat 05 Sep 2026')
