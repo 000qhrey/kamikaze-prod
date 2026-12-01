@@ -28,7 +28,7 @@ Named reviewer: Neeraj (role not recorded) signs off the artists page.
 
 Kamikaze is an independent techno collective, established 2026, that runs its own nights. In its own words: "We're not a label or an agency. We're a collective that runs techno experiences we'd show up to ourselves." [repo: `src/data/siteCopy.ts`]
 
-kamikaze.host exists to sell the next event and to prove the first one happened. The next date is not announced: 31 Dec 2026 was dropped on 2026-12-02 and the site shows "No date yet" until a real one is set.
+kamikaze.host exists to sell the next event and to prove the first one happened. The next date is not announced: 31 Dec 2026 was dropped on 2026-12-02 and the site shows Rite 002 with the date as "TBA" until a real one is set.
 
 The redesign is done when:
 
@@ -67,7 +67,7 @@ The redesign is done when:
 | --- | --- | --- |
 | Number | Rite 002 [design] | Rite 001 [design] |
 | Name | **Open** | OVERRIDE |
-| Date | **Open**, site shows "No date yet" | SAT 05 SEP 2026 |
+| Date | **Open**, shown as "TBA" | SAT 05 SEP 2026 |
 | City | **Open**, shown sealed | Trivandrum |
 | Venue | **Open**, shown sealed | Name not recorded in repo or brief |
 | Lineup | Not announced; announcement date **open** | SIREN, IBLIIIZ, ANSHE, JUNVON, plus the open-slot winner (name **open**) |

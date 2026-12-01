@@ -10,6 +10,8 @@ const rite002 = { slug: 'rite-002', rite: 2, date: '2026-12-31' } // fixture for
 
 assert.equal(fmtDate('2026-12-31'), 'Thu 31 Dec 2026')
 assert.equal(fmtDate('2026-09-05'), 'Sat 05 Sep 2026')
+assert.equal(fmtDate(undefined), 'TBA')
+assert.equal(isPast({ slug: 'x', rite: 9 }), false) // undated is never past
 assert.equal(riteLabel(rite002), 'Rite 002')
 assert.equal(riteLabel(override), 'Rite 001')
 

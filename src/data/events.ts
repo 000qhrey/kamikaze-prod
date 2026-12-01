@@ -1,7 +1,7 @@
 export type Event = {
   slug: string
   rite: number
-  date: string // 'YYYY-MM-DD', India time
+  date?: string // 'YYYY-MM-DD', India time. Unset: shown as TBA, never past, no countdown
   name?: string
   city?: string
   venue?: string
@@ -12,7 +12,7 @@ export type Event = {
 
 // Newest first. A field left unset is sealed (not announced yet): never fill one in with a guess.
 export const events: Event[] = [
-  // No next date is announced: every page shows its "No date yet" state. Add Rite 002 back here once the date is real.
+  { slug: 'rite-002', rite: 2 }, // date TBA: set `date` once it is real
   {
     slug: 'override',
     rite: 1,
@@ -33,13 +33,13 @@ export const events: Event[] = [
 export const startsAt = (e: Event) => Date.parse(`${e.date}T00:00:00+05:30`)
 
 /** Computed from the date, never set by hand. Call it in the browser for anything that must flip without a rebuild. */
-export const isPast = (e: Event, now = Date.now()) => now > Date.parse(`${e.date}T23:59:59+05:30`)
+export const isPast = (e: Event, now = Date.now()) => !!e.date && now > Date.parse(`${e.date}T23:59:59+05:30`)
 
 /** The soonest event that has not happened yet. */
-export const nextEvent = () => events.filter((e) => !isPast(e)).sort((a, b) => a.date.localeCompare(b.date))[0] as Event | undefined
+export const nextEvent = () => events.filter((e) => !isPast(e)).sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'))[0] as Event | undefined
 
 /** Finished events, most recent first. */
-export const pastEvents = () => events.filter((e) => isPast(e)).sort((a, b) => b.date.localeCompare(a.date))
+export const pastEvents = () => events.filter((e) => isPast(e)).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
 
 export const getEvent = (slug: string) => events.find((e) => e.slug === slug)
 
@@ -49,7 +49,8 @@ const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 /** '2026-12-31' -> 'Thu 31 Dec 2026' (CSS uppercases it). Pure arithmetic on the calendar date: no locale, no time zone drift. */
-export function fmtDate(iso: string): string {
+export function fmtDate(iso?: string): string {
+  if (!iso) return 'TBA'
   const [y, m, d] = iso.split('-').map(Number)
   return `${DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${String(d).padStart(2, '0')} ${MONTHS[m - 1]} ${y}`
 }

@@ -48,12 +48,12 @@ export function UpNext({ event, variant, className = '' }: { event: Event; varia
           ))}
         </dl>
       )}
-      <Countdown
+      {event.date && <Countdown
         to={startsAt(event)}
         label={`Time until ${fmtDate(event.date)}`}
         zeroLabel={`${riteLabel(event)} is today`}
         className={`grid-cols-4 gap-[10px] text-[min(10.4vw,44px)] md:grid-cols-[repeat(4,auto)] md:justify-start md:gap-7 ${home ? 'md:text-[64px]' : 'md:text-[56px]'}`}
-      />
+      />}
       {home ? (
         <>
           <Link href="/events/" data-kick className="cta mono md:hidden">
